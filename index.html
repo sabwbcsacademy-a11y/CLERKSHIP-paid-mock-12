@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM WBCS ACADEMY 9732974125 WBPSC-CLERKSHIP ONLINE MOCK TEST 12</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --success: #28a745;
+      --danger: #dc3545;
+      --dark: #202124;
+      --light: #f8f9fa;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      color: var(--dark);
+    }
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    .timer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e8f0fe;
+      padding: 10px 20px;
+      font-weight: bold;
+      color: #1967d2;
+      border-bottom: 1px solid #d2e3fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .login-box, .result-card {
+      max-width: 450px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .question-card {
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .question-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+    .options-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .options-list li {
+      margin-bottom: 8px;
+    }
+    .options-list label {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .options-list input[type="radio"] {
+      margin-right: 10px;
+    }
+    /* Preview Mode Styling */
+    .preview-mode .correct-ans {
+      color: var(--success) !important;
+      font-weight: bold;
+      border-color: var(--success) !important;
+      background-color: #d4edda !important;
+    }
+    .preview-mode .wrong-ans {
+      color: var(--danger) !important;
+      font-weight: bold;
+      border-color: var(--danger) !important;
+      background-color: #f8d7da !important;
+    }
+    .hidden {
+      display: none;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .summary-table td, .summary-table th {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    .preview-header-banner {
+      background: #e8f0fe;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      display: none;
+    }
+    .preview-mode .preview-header-banner {
+      display: block;
+    }
+    @media print {
+      header, .timer-bar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .container {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MM WBCS ACADEMY 9732974125 WBPSC-CLERKSHIP ONLINE MOCK TEST 12</h1>
+  </header>
+
+  <!-- Login Section -->
+  <div id="login-section" class="login-box">
+    <h2>Student Login</h2>
+    <div class="form-group">
+      <label for="student-phone">Mobile number</label>
+      <input type="tel" id="student-phone" placeholder="Enter 10-digit mobile number">
+    </div>
+    <div class="form-group">
+      <label for="student-name">Full Name (For Record)</label>
+      <input type="text" id="student-name" placeholder="Enter your full name">
+    </div>
+    <button onclick="startExam()">Verify & Start Test</button>
+    <p id="login-error" style="color: red; margin-top: 10px;"></p>
+  </div>
+
+  <!-- Test & Preview Container -->
+  <div id="test-section" class="hidden">
+    <div class="timer-bar no-print">
+      <span id="user-display"></span>
+      <span>Time Remaining: <span id="timer">90:00</span></span>
+    </div>
+    <div class="container">
+      <div id="preview-banner" class="preview-header-banner">
+        Student Name: <span id="preview-student-name"></span> | Mobile: <span id="preview-student-phone"></span>
+        <button onclick="window.print()" style="margin-top: 10px; background-color: #28a745; width: auto; padding: 8px 16px;">Download / Print Preview</button>
+      </div>
+      <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" id="submit-btn" onclick="submitExam()" class="no-print" style="margin-top: 20px;">Submit Test</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Result Summary Section -->
+  <div id="result-section" class="hidden">
+    <div class="result-card">
+      <h2>Test Result Summary</h2>
+      <table class="summary-table">
+        <tr><th>Student Name</th><td id="res-name"></td></tr>
+        <tr><th>Mobile Number</th><td id="res-phone"></td></tr>
+        <tr><th>Total Questions</th><td>100</td></tr>
+        <tr><th>Correct Answers (+1)</th><td id="res-correct" style="color: green; font-weight: bold;"></td></tr>
+        <tr><th>Wrong Answers (-0.25)</th><td id="res-wrong" style="color: red; font-weight: bold;"></td></tr>
+        <tr><th>Unattempted</th><td id="res-unattempted"></td></tr>
+        <tr><th>Final Score</th><td id="res-score" style="font-size: 1.2rem; font-weight: bold;"></td></tr>
+      </table>
+      <button onclick="enablePreview()" class="no-print">Preview Answers & Download</button>
+    </div>
+  </div>
+
+  <script>
+    // Configuration - Replace with your new Web App URL after deployment
+    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWvcxqG-iPryphrWec-XgaWm6qkpdGts2Vt3amUhlwunJ_PliLb7xYAPuBMtAlJ0dn4Q/exec";
+
+    const questions = [
+      { id: 1, q: "সিন্ধু সভ্যতার কোন নগর থেকে বৃহত্তম শিলালিপির নিদর্শন পাওয়া গেছে?", options: ["A) মহেঞ্জোদারো", "B) হরপ্পা", "C) কালীবঙ্গান", "D) ধোলাভিরা"], ans: "D" },
+      { id: 2, q: "A ও B একটি ব্যবসায় 3 : 2 অনুপাতে মূলধন বিনিয়োগ করে। মোট লাভের 5% প্রতিষ্ঠানে দেওয়া হয়। A-এর লাভের অংশ ₹855 হলে মোট লাভ কত?", options: ["(A) ₹1,425", "(B) ₹1,500", "(C) ₹1,573.50", "(D) ₹1,575"], ans: "B" },
+      { id: 3, q: "ভারতীয় সংবিধানে Directive Principles of State Policy কোন দেশের সংবিধান থেকে অনুপ্রাণিত?", options: ["A) আয়ারল্যান্ড", "B) মার্কিন যুক্তরাষ্ট্র", "C) কানাডা", "D) অস্ট্রেলিয়া"], ans: "A" },
+      { id: 4, q: "2026 সালের Booker Prize কোন লেখক অর্জন করেন?", options: ["A) ডেভিড স্যালাই", "B) সালমান রুশদি", "C) অরুন্ধতী রায়", "D) এম. জন হ্যারিসন"], ans: "D" },
+      { id: 5, q: "A ও B একত্রে একটি কাজ 12 দিনে এবং B ও C একত্রে 15 দিনে করতে পারে। A, B ও C একত্রে কাজটি 10 দিনে করলে, B একা কত দিনে কাজটি করবে?", options: ["A) 20 দিন", "B) 24 দিন", "C) 30 দিন", "D) 40 দিন"], ans: "A" },
+      { id: 6, q: "‘ইকতা’ ব্যবস্থার সঙ্গে মধ্যযুগীয় ভারতের কোন শাসনব্যবস্থার সম্পর্ক সবচেয়ে বেশি?", options: ["A) মুঘল প্রশাসন", "B) মারাঠা প্রশাসন", "C) দিল্লি সুলতানি প্রশাসন", "D) বিজয়নগর প্রশাসন"], ans: "C" },
+      { id: 7, q: "ভারতের কোন নদীটি পূর্বঘাট পর্বতমালাকে একাধিক স্থানে ছেদ করে বঙ্গোপসাগরে পতিত হয়েছে?", options: ["A) নর্মদা", "B) তাপ্তি", "C) মহানদী", "D) গোদাবরী"], ans: "D" },
+      { id: 8, q: "একটি ট্রেন 72 কিমি/ঘণ্টা বেগে চলতে চলতে একটি খুঁটিকে 18 সেকেন্ডে অতিক্রম করে। ট্রেনটির দৈর্ঘ্য কত?", options: ["A) 300 মিটার", "B) 320 মিটার", "C) 360 মিটার", "D) 400 মিটার"], ans: "C" },
+      { id: 9, q: "ভারতীয় সংবিধানের কোন তফসিলে দলত্যাগ বিরোধী আইন অন্তর্ভুক্ত রয়েছে?", options: ["A) অষ্টম", "B) নবম", "C) দশম", "D) একাদশ"], ans: "C" },
+      { id: 10, q: "‘দীন-ই-ইলাহি’ প্রবর্তনের সময় মুঘল সম্রাট আকবরের দরবারে প্রধান ধর্মীয় আলোচনাগুলি কোথায় অনুষ্ঠিত হতো?", options: ["A) ফতেহপুর সিক্রি", "B) আগ্রা", "C) দিল্লি", "D) লাহোর"], ans: "A" },
+      { id: 11, q: "একটি সংখ্যার 20% হ্রাস করলে 400 হয়। সংখ্যাটিকে 800 করতে হলে প্রাপ্ত সংখ্যাটিকে কত শতাংশ বৃদ্ধি করতে হবে?", options: ["(A) 25%", "(B) 30%", "(C) 100%", "(D) 60%"], ans: "D" },
+      { id: 12, q: "2026 সালের Winter Olympic Games-এর official Olympic mascot-এর নাম কী?", options: ["A) Milo", "B) Tina", "C) Bing", "D) Phryge"], ans: "B" },
+      { id: 13, q: "ভারতের সংবিধানের কোন অনুচ্ছেদে সুপ্রিম কোর্টের পরামর্শমূলক এখতিয়ারের উল্লেখ রয়েছে?", options: ["A) 131", "B) 136", "C) 143", "D) 145"], ans: "C" },
+      { id: 14, q: "একটি পাত্রে দুধ ও জলের অনুপাত 5:3। মিশ্রণ থেকে 16 লিটার তুলে সমপরিমাণ জল যোগ করলে অনুপাত 5:7 হয়। প্রথমে পাত্রে মিশ্রণ কত লিটার ছিল?", options: ["A) 32 লিটার", "B) 40 লিটার", "C) 48 লিটার", "D) 64 লিটার"], ans: "C" },
+      { id: 15, q: "বাংলার কোন নবজাগরণ ব্যক্তিত্ব ‘তত্ত্ববোধিনী সভা’ প্রতিষ্ঠা করেন?", options: ["A) ঈশ্বরচন্দ্র বিদ্যাসাগর", "B) দেবেন্দ্রনাথ ঠাকুর", "C) রাজা রামমোহন রায়", "D) কেশবচন্দ্র সেন"], ans: "B" },
+      { id: 16, q: "পশ্চিমবঙ্গের কোন ভূপ্রাকৃতিক অঞ্চলে ‘ল্যাটেরাইট মাটি’ সর্বাধিক বিস্তৃত?", options: ["A) গাঙ্গেয় বদ্বীপ অঞ্চল", "B) সুন্দরবন অঞ্চল", "C) রাঢ় ও পশ্চিম মালভূমি অঞ্চল", "D) উত্তরবঙ্গের তরাই অঞ্চল"], ans: "C" },
+      { id: 17, q: "কোনো মূলধন 8 বছরে সরল সুদে দ্বিগুণ হলে বার্ষিক সুদের হার কত?", options: ["A) 10%", "B) 12.5%", "C) 15%", "D) 16%"], ans: "B" },
+      { id: 18, q: "‘পিটস ইন্ডিয়া অ্যাক্ট’ কত সালে পাস হয়?", options: ["A) 1773", "B) 1784", "C) 1793", "D) 1813"], ans: "B" },
+      { id: 19, q: "2026 সালের 57তম International Film Festival of India (IFFI) কোথায় অনুষ্ঠিত হওয়ার কথা ঘোষণা করা হয়েছে?", options: ["A) মুম্বই", "B) কলকাতা", "C) গোয়া", "D) নয়াদিল্লি"], ans: "C" },
+      { id: 20, q: "একজন ব্যক্তি 45 মিনিটে 6 কিমি দূরত্ব অতিক্রম করবেন। তিনি যদি মোট সময়ের দুই-তৃতীয়াংশে অর্ধেক দূরত্ব অতিক্রম করেন, তাহলে অবশিষ্ট সময়ে বাকি অর্ধেক দূরত্ব অতিক্রম করতে তাঁর গতিবেগ কত হতে হবে?", options: ["(A) 6 কিমি/ঘণ্টা", "(B) 8 কিমি/ঘণ্টা", "(C) 12 কিমি/ঘণ্টা", "(D) 15 কিমি/ঘণ্টা"], ans: "C" },
+      { id: 21, q: "ভারতীয় সংবিধানের কোন অংশে মৌলিক কর্তব্য অন্তর্ভুক্ত রয়েছে?", options: ["A) Part III", "B) Part IV", "C) Part IVA", "D) Part V"], ans: "C" },
+      { id: 22, q: "রাজা রামমোহন রায় সম্পাদিত ফারসি সংবাদপত্রের নাম কী?", options: ["A) সমাচার দর্পণ", "B) মিরাত-উল-আখবার", "C) সংবাদ প্রভাকর", "D) বঙ্গদর্শন"], ans: "B" },
+      { id: 23, q: "একটি নৌকা স্রোতের অনুকূলে 30 কিমি যেতে 2 ঘণ্টা এবং প্রতিকূলে একই দূরত্ব যেতে 3 ঘণ্টা সময় নেয়। স্থির জলে নৌকার বেগ কত?", options: ["A) 10 কিমি/ঘণ্টা", "B) 11.5 কিমি/ঘণ্টা", "C) 12.5 কিমি/ঘণ্টা", "D) 15 কিমি/ঘণ্টা"], ans: "C" },
+      { id: 24, q: "ভারতের কোন রাজ্যে ‘লোকতাক হ্রদ’ অবস্থিত?", options: ["A) মেঘালয়", "B) মণিপুর", "C) মিজোরাম", "D) ত্রিপুরা"], ans: "B" },
+      { id: 25, q: "ভারতের সংবিধানের কোন অনুচ্ছেদে সুপ্রিম কোর্টকে মৌলিক অধিকার রক্ষার জন্য রিট জারির ক্ষমতা দেওয়া হয়েছে?", options: ["A) 32", "B) 136", "C) 226", "D) 368"], ans: "A" },
+      { id: 26, q: "কোনো দ্রব্যের চিহ্নিত মূল্য ক্রয়মূল্যের চেয়ে 40% বেশি। 10% ছাড় দিয়ে বিক্রি করলে লাভের হার কত?", options: ["A) 20%", "B) 24%", "C) 26%", "D) 30%"], ans: "C" },
+      { id: 27, q: "2026 সালের 12 নভেম্বর NITI Aayog কোন প্রতিবেদনের প্রকাশের কথা ঘোষণা করে?", options: ["A) India Innovation Index", "B) Impact Assessment of PLI Schemes", "C) State Energy Index", "D) Export Preparedness Index"], ans: "B" },
+      { id: 28, q: "‘রেগুলেটিং অ্যাক্ট’ অনুযায়ী বাংলার প্রথম গভর্নর জেনারেল কে ছিলেন?", options: ["A) লর্ড কর্নওয়ালিস", "B) ওয়ারেন হেস্টিংস", "C) লর্ড ওয়েলেসলি", "D) রবার্ট ক্লাইভ"], ans: "B" },
+      { id: 29, q: "একটি সংখ্যার 3/5 অংশের 25% হলো 45। সংখ্যাটি কত?", options: ["A) 250", "B) 275", "C) 300", "D) 325"], ans: "C" },
+      { id: 30, q: "পশ্চিমবঙ্গের সর্বোচ্চ শৃঙ্গ সান্দাকফু কোন পর্বতশ্রেণির অন্তর্গত?", options: ["A) সিঙ্গালিলা", "B) দার্জিলিং হিমালয়", "C) ডুয়ার্স", "D) পূর্বঘাট"], ans: "A" },
+      { id: 31, q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদে রাজ্যপালের অধ্যাদেশ জারির ক্ষমতা বর্ণিত হয়েছে?", options: ["A) 123", "B) 200", "C) 213", "D) 356"], ans: "C" },
+      { id: 32, q: "15 জন শ্রমিক প্রতিদিন 8 ঘণ্টা কাজ করে 12 দিনে একটি কাজ সম্পন্ন করে। 20 জন শ্রমিক প্রতিদিন 6 ঘণ্টা কাজ করলে একই কাজ কত দিনে শেষ হবে?", options: ["A) 10 দিন", "B) 12 দিন", "C) 14 দিন", "D) 16 দিন"], ans: "B" },
+      { id: 33, q: "‘হরপ্পা সভ্যতা’য় উন্নত জলনিকাশি ব্যবস্থার সবচেয়ে উল্লেখযোগ্য নিদর্শন কোন স্থানে পাওয়া গেছে?", options: ["A) কালিবঙ্গান", "B) লোথাল", "C) মহেঞ্জোদারো", "D) রাখিগড়ি"], ans: "C" },
+      { id: 34, q: "Bronze হল কোন দুটি ধাতুর সংকর?", options: ["A) Copper ও Zinc", "B) Copper ও Tin", "C) Iron ও Carbon", "D) Aluminium ও Copper"], ans: "B" },
+      { id: 35, q: "একটি বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য 14√2 সেমি হলে তার ক্ষেত্রফল কত?", options: ["A) 98 বর্গসেমি", "B) 144 বর্গসেমি", "C) 196 বর্গসেমি", "D) 224 বর্গসেমি"], ans: "C" },
+      { id: 36, q: "ভারতের কোন শাস্ত্রীয় নৃত্যশৈলী ‘ত্রিভঙ্গ’ ভঙ্গির জন্য বিশেষভাবে পরিচিত?", options: ["A) কথক", "B) ওডিশি", "C) ভরতনাট্যম", "D) কুচিপুড়ি"], ans: "B" },
+      { id: 37, q: "ভারতের সংবিধানের কোন অনুচ্ছেদে কেন্দ্র ও রাজ্যের মধ্যে আইন প্রণয়ন ক্ষমতার বণ্টন নির্ধারিত হয়েছে?", options: ["A) 245", "B) 246", "C) 248", "D) 254"], ans: "B" },
+      { id: 38, q: "দশটি সংখ্যার গড় 7। প্রতিটি সংখ্যাকে 12 দিয়ে গুণ করলে নতুন সংখ্যাগুলির গড় কত হবে?", options: ["(A) 7", "(B) 19", "(C) 82", "(D) 84"], ans: "D" },
+      { id: 39, q: "‘অপারেশন ফ্লাড’ কর্মসূচির সঙ্গে কোন সংস্থা সরাসরি যুক্ত ছিল?", options: ["A) FCI", "B) NDDB", "C) NABARD", "D) ICAR"], ans: "B" },
+      { id: 40, q: "ভারতের কোন রাজ্যে কাজিরাঙা জাতীয় উদ্যান অবস্থিত?", options: ["A) অরুণাচল প্রদেশ", "B) মেঘালয়", "C) আসাম", "D) নাগাল্যান্ড"], ans: "C" },
+      { id: 41, q: "একটি পরীক্ষায় 40% নম্বর পেয়ে একজন পরীক্ষার্থী 30 নম্বরের জন্য অকৃতকার্য হয়। অন্য একজন 55% নম্বর পেয়ে পাশ নম্বরের চেয়ে 45 নম্বর বেশি পায়। পরীক্ষার পূর্ণমান কত?", options: ["A) 400", "B) 450", "C) 500", "D) 600"], ans: "C" },
+      { id: 42, q: "2026 সালে আন্তর্জাতিক ক্রিকেটে 11,000 রান পূর্ণ করে প্রথম মহিলা ক্রিকেটার হওয়ার রেকর্ড কে গড়েছেন?", options: ["A) মিতালি রাজ", "B) স্মৃতি মন্ধানা", "C) হরমনপ্রীত কৌর", "D) শেফালি বর্মা"], ans: "B" },
+      { id: 43, q: "ভারতের কোন নদীটি ‘বিহারের দুঃখ’ নামে পরিচিত?", options: ["A) গণ্ডক", "B) কোসি", "C) গঙ্গা", "D) সোন"], ans: "B" },
+      { id: 44, q: "একটি চক্রবৃদ্ধি সুদে 2 বছরে কোনো অর্থ 10,000 টাকা থেকে বেড়ে 12,100 টাকা হয়। বার্ষিক সুদের হার কত?", options: ["A) 8%", "B) 9%", "C) 10%", "D) 11%"], ans: "C" },
+      { id: 45, q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদে রাষ্ট্রপতির অভিশংসন পদ্ধতি বর্ণিত হয়েছে?", options: ["A) 52", "B) 56", "C) 61", "D) 72"], ans: "C" },
+      { id: 46, q: "‘গদর পার্টি’ প্রতিষ্ঠার সঙ্গে কোন ব্যক্তির নাম বিশেষভাবে যুক্ত?", options: ["A) লালা হরদয়াল", "B) ভগৎ সিং", "C) রাসবিহারী বসু", "D) সুভাষচন্দ্র বসু"], ans: "A" },
+      { id: 47, q: "একটি ট্রেন 54 কিমি/ঘণ্টা বেগে চলতে থাকা 6 কিমি/ঘণ্টা বেগের একজন সাইকেল আরোহীকে একই দিকে 18 সেকেন্ডে অতিক্রম করে। ট্রেনের দৈর্ঘ্য কত?", options: ["A) 180 মিটার", "B) 200 মিটার", "C) 220 মিটার", "D) 240 মিটার"], ans: "D" },
+      { id: 48, q: "ভারতের কোন রাজ্যে ‘সাইলেন্ট ভ্যালি’ জাতীয় উদ্যান অবস্থিত?", options: ["A) তামিলনাড়ু", "B) কর্ণাটক", "C) কেরালা", "D) অন্ধ্রপ্রদেশ"], ans: "C" },
+      { id: 49, q: "UNDP-এর Human Development Report 2025 অনুযায়ী 2023 সালের HDI-তে ভারতের স্থান কত?", options: ["A) 125", "B) 128", "C) 130", "D) 135"], ans: "C" },
+      { id: 50, q: "একটি পণ্যের দাম প্রথমে 20% বাড়ানো হলো এবং পরে 20% কমানো হলো। চূড়ান্ত দাম মূল দামের তুলনায় কত শতাংশ পরিবর্তিত হলো?", options: ["A) কোনো পরিবর্তন নেই", "B) 2% হ্রাস", "C) 4% হ্রাস", "D) 4% বৃদ্ধি"], ans: "C" },
+      { id: 51, q: "‘ভারতীয় জাতীয় কংগ্রেস’-এর প্রথম অধিবেশনে সভাপতিত্ব করেন কে?", options: ["A) দাদাভাই নওরোজি", "B) উমেশচন্দ্র বন্দ্যোপাধ্যায়", "C) ফিরোজশাহ মেহতা", "D) বদরুদ্দিন তায়েবজি"], ans: "B" },
+      { id: 52, q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদে সুপ্রিম কোর্টের বিচারপতিদের অপসারণের পদ্ধতির সঙ্গে সম্পর্কিত সংসদীয় প্রক্রিয়া উল্লেখ রয়েছে?", options: ["A) 124(4)", "B) 129", "C) 136", "D) 141"], ans: "A" },
+      { id: 53, q: "A একটি কাজ 20 দিনে এবং B 30 দিনে করতে পারে। তারা একত্রে 6 দিন কাজ করার পর A চলে যায়। অবশিষ্ট কাজ B একা কত দিনে শেষ করবে?", options: ["A) 12 দিন", "B) 15 দিন", "C) 18 দিন", "D) 20 দিন"], ans: "B" },
+      { id: 54, q: "‘পানিপথের তৃতীয় যুদ্ধ’ কত সালে সংঘটিত হয়?", options: ["A) 1526", "B) 1556", "C) 1761", "D) 1857"], ans: "C" },
+      { id: 55, q: "ভারতের কোন রাজ্যটি ‘মসলা উৎপাদনের’ জন্য বিশেষভাবে পরিচিত এবং গোলমরিচ উৎপাদনে গুরুত্বপূর্ণ?", options: ["A) পাঞ্জাব", "B) কেরালা", "C) হরিয়ানা", "D) রাজস্থান"], ans: "B" },
+      { id: 56, q: "একটি সমবাহু ত্রিভুজের ক্ষেত্রফল 144√3 বর্গসেমি হলে তার পরিসীমা কত?", options: ["A) 48 সেমি", "B) 60 সেমি", "C) 72 সেমি", "D) 84 সেমি"], ans: "C" },
+      { id: 57, q: "2026 সালের 18th BRICS Summit-এর Theme কী ছিল?", options: ["A) One Earth, One Family", "B) Building for Resilience, Innovation, Cooperation and Sustainability", "C) Global South First", "D) Humanity First"], ans: "B" },
+      { id: 58, q: "‘ভারতের সংবিধানের প্রস্তাবনা’য় ‘সমাজতান্ত্রিক’ ও ‘ধর্মনিরপেক্ষ’ শব্দ দুটি কোন সংশোধনীর মাধ্যমে যুক্ত হয়?", options: ["A) 24তম", "B) 42তম", "C) 44তম", "D) 52তম"], ans: "B" },
+      { id: 59, q: "দুটি সংখ্যার অনুপাত 5:7 এবং তাদের লসাগু 315 হলে সংখ্যা দুটির যোগফল কত?", options: ["A) 60", "B) 72", "C) 90", "D) 108"], ans: "D" },
+      { id: 60, q: "‘মেঘনাদবধ কাব্য’ কার রচনা?", options: ["A) বঙ্কিমচন্দ্র চট্টোপাধ্যায়", "B) মাইকেল মধুসূদন দত্ত", "C) রবীন্দ্রনাথ ঠাকুর", "D) নবীনচন্দ্র সেন"], ans: "B" },
+      { id: 61, q: "ভারতের কোন স্থানে ‘জোজিলা গিরিপথ’ অবস্থিত?", options: ["A) হিমাচল প্রদেশ", "B) উত্তরাখণ্ড", "C) লাদাখ কেন্দ্রশাসিত অঞ্চলে", "D) সিকিম"], ans: "C" },
+      { id: 62, q: "একটি পাত্রে 60 লিটার দুধ ও জলের অনুপাত 7:5। কত লিটার মিশ্রণ তুলে সমপরিমাণ জল যোগ করলে অনুপাত 7:9 হবে?", options: ["A) 10 লিটার", "B) 12 লিটার", "C) 15 লিটার", "D) 20 লিটার"], ans: "C" },
+      { id: 63, q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদে আন্তঃরাজ্য পরিষদ গঠনের বিধান রয়েছে?", options: ["A) 262", "B) 263", "C) 280", "D) 312"], ans: "B" },
+      { id: 64, q: "2026 সালে ভারতের 100তম দাবা গ্র্যান্ডমাস্টার হিসেবে কে পরিচিত হন?", options: ["A) আর. প্রজ্ঞানানন্দ", "B) গুকেশ ডি", "C) অর্জুন এরিগাইসি", "D) অনুজ শ্রীভাস্তব"], ans: "D" },
+      { id: 65, q: "160 জন পুরুষ এবং কয়েকজন মহিলার মধ্যে একটি নির্দিষ্ট পরিমাণ অর্থ 16 : 21 অনুপাতে ভাগ করা হলো। প্রত্যেক পুরুষ 4 টাকা এবং প্রত্যেক মহিলা 3 টাকা করে পেলে মহিলার সংখ্যা কত?", options: ["(A) 198", "(B) 270", "(C) 280", "(D) 284"], ans: "C" },
+      { id: 66, q: "‘মৌলিক কাঠামো তত্ত্ব’ কোন ঐতিহাসিক মামলায় সুপ্রিম কোর্ট প্রতিষ্ঠা করে?", options: ["A) গোলকনাথ মামলা", "B) কেশবানন্দ ভারতী মামলা", "C) মিনার্ভা মিলস মামলা", "D) শঙ্করী প্রসাদ মামলা"], ans: "B" },
+      { id: 67, q: "‘দক্ষিণ-পশ্চিম মৌসুমি বায়ু’ ভারতে প্রথম কোন উপকূলে প্রবেশ করে?", options: ["A) করমণ্ডল উপকূল", "B) মালাবার উপকূল", "C) উত্তর সরকার উপকূল", "D) কঙ্কন উপকূল"], ans: "B" },
+      { id: 68, q: "A, B ও C একত্রে প্রতিদিন 300 টাকা উপার্জন করে। A ও C একত্রে 188 টাকা এবং B ও C একত্রে 152 টাকা উপার্জন করে। C-এর দৈনিক উপার্জন কত?", options: ["(A) 40 টাকা", "(B) 68 টাকা", "(C) 112 টাকা", "(D) 150 টাকা"], ans: "A" },
+      { id: 69, q: "‘ভারত ছাড়ো আন্দোলন’ শুরু হওয়ার সময় ভারতের ভাইসরয় কে ছিলেন?", options: ["A) লর্ড লিনলিথগো", "B) লর্ড ওয়াভেল", "C) লর্ড মাউন্টব্যাটেন", "D) লর্ড আরউইন"], ans: "A" },
+      { id: 70, q: "‘ইউরিয়া’ উদ্ভিদের জন্য প্রধানত কোন পুষ্টি উপাদান সরবরাহ করে?", options: ["A) ফসফরাস", "B) পটাশিয়াম", "C) নাইট্রোজেন", "D) ক্যালসিয়াম"], ans: "C" },
+      { id: 71, q: "একটি ঘনকের সমগ্র পৃষ্ঠতলের ক্ষেত্রফল 864 বর্গসেমি হলে তার আয়তন কত?", options: ["A) 1728 ঘনসেমি", "B) 2197 ঘনসেমি", "C) 2744 ঘনসেমি", "D) 3375 ঘনসেমি"], ans: "A" },
+      { id: 72, q: "2026 সালে ফ্রান্সের ‘National Order of Merit’-এর Knight উপাধিতে ভূষিত ভারতীয় চিকিৎসক কে?", options: ["A) দেবী শেঠি", "B) নরেশ ত্রেহান", "C) রণদীপ গুলেরিয়া", "D) অশোক শেঠ"], ans: "A" },
+      { id: 73, q: "‘সুন্দরবন’ অঞ্চলের ম্যানগ্রোভ অরণ্যে উদ্ভিদের শ্বাসমূলকে কী বলা হয়?", options: ["A) Rhizome", "B) Pneumatophore", "C) Haustorium", "D) Tendril"], ans: "B" },
+      { id: 74, q: "একজন দোকানদার একটি সাইকেল 2050 টাকায় বিক্রি করে 25% লাভ করেন। 10% লাভ করতে হলে সাইকেলটি কত টাকায় বিক্রি করতে হবে?", options: ["(A) 1600 টাকা", "(B) 1804 টাকা", "(C) 1805 টাকা", "(D) 1800 টাকা"], ans: "B" },
+      { id: 75, q: "‘জীববৈচিত্র্য হটস্পট’ ধারণাটি প্রথম কে প্রবর্তন করেন?", options: ["A) নরম্যান মায়ার্স", "B) ই. ও. উইলসন", "C) র‍্যাচেল কারসন", "D) আলফ্রেড রাসেল ওয়ালেস"], ans: "A" },
+      { id: 76, q: "Choose the synonym of Obdurate.", options: ["A) Flexible", "B) Compassionate", "C) Stubborn", "D) Indifferent"], ans: "C" },
+      { id: 77, q: "Choose the antonym of Ephemeral.", options: ["A) Fleeting", "B) Transient", "C) Temporary", "D) Perpetual"], ans: "D" },
+      { id: 78, q: "Identify the grammatically correct sentence.", options: ["A) Neither of the two candidates have qualified.", "B) Neither of the two candidates has qualified.", "C) Neither of the two candidate has qualified.", "D) Neither candidates has qualified."], ans: "B" },
+      { id: 79, q: "Choose the correct indirect speech: He said, “Had I known the truth, I would have helped you.”", options: ["A) He said that if he knew the truth, he would help me.", "B) He said that had he known the truth, he would help me.", "C) He said that if he had known the truth, he would have helped me.", "D) He said that if he knows the truth, he will help me."], ans: "C" },
+      { id: 80, q: "Choose the correct meaning of the idiom To throw down the gauntlet.", options: ["A) To accept defeat", "B) To issue a challenge", "C) To avoid responsibility", "D) To make peace"], ans: "B" },
+      { id: 81, q: "Fill in the blank: The committee has not yet arrived at a ______ conclusion.", options: ["A) decisive", "B) decision", "C) decisively", "D) decide"], ans: "A" },
+      { id: 82, q: "Choose the correctly spelt word.", options: ["A) Acquaintence", "B) Acknowlegement", "C) Connoisseur", "D) Millenium"], ans: "C" },
+      { id: 83, q: "Select the correct passive voice: “Who taught you French?”", options: ["A) By whom you were taught French?", "B) By whom were you taught French?", "C) Who was French taught by you?", "D) By whom French taught you?"], ans: "B" },
+      { id: 84, q: "Choose the word that means a person who compiles dictionaries.", options: ["A) Biographer", "B) Calligrapher", "C) Lexicographer", "D) Geographer"], ans: "C" },
+      { id: 85, q: "Fill in the blank: No sooner had the bell rung ______ the students rushed out.", options: ["A) when", "B) than", "C) then", "D) while"], ans: "B" },
+      { id: 86, q: "Choose the antonym of Magnanimous.", options: ["A) Generous", "B) Benevolent", "C) Noble", "D) Petty"], ans: "D" },
+      { id: 87, q: "Identify the error: “Each of the players / have been given / a certificate / by the coach.”", options: ["A) Each of the players", "B) have been given", "C) a certificate", "D) by the coach"], ans: "B" },
+      { id: 88, q: "Choose the correct one-word substitution: A speech delivered without any prior preparation.", options: ["A) Extempore", "B) Monologue", "C) Dialogue", "D) Soliloquy"], ans: "A" },
+      { id: 89, q: "Fill in the blank: The accused was acquitted ______ all the charges.", options: ["A) from", "B) with", "C) of", "D) by"], ans: "C" },
+      { id: 90, q: "Choose the correct meaning of A Pyrrhic victory.", options: ["A) A victory achieved easily", "B) A victory that involves devastating losses", "C) A victory gained through deception", "D) An unexpected defeat"], ans: "B" },
+      { id: 91, q: "Choose the correct sentence.", options: ["A) The furniture in this room are very expensive.", "B) The furnitures in this room are very expensive.", "C) The furniture in this room is very expensive.", "D) The furniture in this room have been expensive."], ans: "C" },
+      { id: 92, q: "Choose the synonym of Intransigent.", options: ["A) Yielding", "B) Flexible", "C) Uncompromising", "D) Hesitant"], ans: "C" },
+      { id: 93, q: "Fill in the blank: Had she worked harder, she ______ the examination.", options: ["A) would pass", "B) would have passed", "C) will have passed", "D) had passed"], ans: "B" },
+      { id: 94, q: "Choose the correct meaning of the phrasal verb To do away with.", options: ["A) To postpone", "B) To abolish", "C) To tolerate", "D) To distribute"], ans: "B" },
+      { id: 95, q: "Identify the correct sentence.", options: ["A) Scarcely had I reached the station than the train left.", "B) Scarcely I had reached the station when the train left.", "C) Scarcely had I reached the station when the train left.", "D) Scarcely did I reached the station when the train left."], ans: "C" },
+      { id: 96, q: "Choose the antonym of Prolific.", options: ["A) Productive", "B) Fertile", "C) Fruitful", "D) Unproductive"], ans: "D" },
+      { id: 97, q: "Choose the correct word: The new policy will ______ the existing regulations.", options: ["A) compliment", "B) complement", "C) complementary", "D) complimented"], ans: "B" },
+      { id: 98, q: "Choose the correct indirect speech: She said to me, “Why are you waiting here?”", options: ["A) She asked me why was I waiting there.", "B) She asked me why I was waiting there.", "C) She told me why I am waiting here.", "D) She asked me why I had waited here."], ans: "B" },
+      { id: 99, q: "Choose the word that means incapable of being corrected or reformed.", options: ["A) Incorrigible", "B) Infallible", "C) Inaudible", "D) Ineligible"], ans: "A" },
+      { id: 100, q: "Fill in the blank: The principal, along with the teachers, ______ attending the seminar.", options: ["A) are", "B) were", "C) have been", "D) is"], ans: "D" }
+    ];
+
+    let currentStudent = { name: "", phone: "" };
+    let timerInterval;
+    let timeRemaining = 90 * 60; // 90 mins in seconds
+
+    async function startExam() {
+      const phone = document.getElementById("student-phone").value.trim();
+      const name = document.getElementById("student-name").value.trim() || "Student";
+      const errorEl = document.getElementById("login-error");
+
+      if (!phone) {
+        errorEl.textContent = "Please enter your mobile number.";
+        return;
+      }
+
+      errorEl.textContent = "Verifying mobile number...";
+
+      try {
+        const response = await fetch(`${APP_SCRIPT_URL}?action=verify&phone=${phone}`);
+        const result = await response.json();
+
+        if (result.success) {
+          currentStudent = { name, phone };
+          document.getElementById("login-section").classList.add("hidden");
+          document.getElementById("test-section").classList.remove("hidden");
+          document.getElementById("user-display").textContent = `Student: ${name} (${phone})`;
+          document.getElementById("preview-student-name").textContent = name;
+          document.getElementById("preview-student-phone").textContent = phone;
+          renderQuestions();
+          startTimer();
+        } else {
+          errorEl.textContent = result.message;
+        }
+      } catch (err) {
+        errorEl.textContent = "Error connecting to the whitelist server. Please verify your Web App URL.";
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = questions.map(q => `
+        <div class="question-card" id="q-card-${q.id}">
+          <div class="question-title">${q.id}. ${q.q}</div>
+          <ul class="options-list">
+            ${q.options.map((opt, idx) => {
+              const optVal = String.fromCharCode(65 + idx);
+              return `
+                <li>
+                  <label id="lbl-${q.id}-${optVal}">
+                    <input type="radio" name="q_${q.id}" value="${optVal}">
+                    ${opt}
+                  </label>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timer").textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      questions.forEach(q => {
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (selected) {
+          if (selected.value === q.ans) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        } else {
+          unattempted++;
+        }
+      });
+
+      const score = (correct * 1) - (wrong * 0.25);
+
+      document.getElementById("res-name").textContent = currentStudent.name;
+      document.getElementById("res-phone").textContent = currentStudent.phone;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unattempted").textContent = unattempted;
+      document.getElementById("res-score").textContent = score.toFixed(2);
+
+      // Save Data to Google Sheet
+      fetch(APP_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: currentStudent.name,
+          phone: currentStudent.phone,
+          score: score,
+          correct: correct,
+          wrong: wrong,
+          unattempted: unattempted
+        })
+      });
+
+      document.getElementById("test-section").classList.add("hidden");
+      document.getElementById("result-section").classList.remove("hidden");
+    }
+
+    function enablePreview() {
+      document.getElementById("result-section").classList.add("hidden");
+      document.getElementById("test-section").classList.remove("hidden");
+      document.body.classList.add("preview-mode");
+
+      // Hide the Submit Test button completely during preview/download
+      document.getElementById("submit-btn").style.display = "none";
+
+      questions.forEach(q => {
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        const correctLabel = document.getElementById(`lbl-${q.id}-${q.ans}`);
+        
+        if (correctLabel) {
+          correctLabel.classList.add("correct-ans");
+        }
+
+        if (selected && selected.value !== q.ans) {
+          const wrongLabel = document.getElementById(`lbl-${q.id}-${selected.value}`);
+          if (wrongLabel) {
+            wrongLabel.classList.add("wrong-ans");
+          }
+        }
+        
+        // Disable choices in preview mode
+        const inputs = document.querySelectorAll(`input[name="q_${q.id}"]`);
+        inputs.forEach(i => i.disabled = true);
+      });
+    }
+  </script>
+</body>
+</html>
